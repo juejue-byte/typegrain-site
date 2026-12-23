@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — Typegrain</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #fffefc;
+      --ink: #161618;
+      --muted: #5e5d5a;
+      --rule: rgba(0, 0, 0, 0.12);
+      --accent: #ce4624;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c0e;
+        --surface: #18181b;
+        --ink: #f4f4f0;
+        --muted: #a6a6ad;
+        --rule: rgba(255, 255, 255, 0.12);
+        --accent: #f0613b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 20px; border-bottom: 1px solid var(--rule); margin-bottom: 36px;
+    }
+    .brand { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; text-decoration: none; color: var(--ink); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 16px;
+      padding: 24px; margin-bottom: 24px;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--rule); background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 15px;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      margin-top: 18px; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px;
+      background: var(--accent); color: #fff; font: inherit; font-weight: 600; font-size: 15px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .status { margin-top: 12px; font-size: 14px; font-weight: 500; }
+    .faq dt { font-weight: 600; margin-top: 14px; }
+    .faq dd { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html" style="margin-left:0;">TYPEGRAIN</a>
+      <div>
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <h1>Typegrain Support</h1>
+    <p class="lead">Need help with exports, video trimming, or restoring Typegrain Pro? Check the quick answers below or send us a message.</p>
+
+    <div class="card faq">
+      <h2>Frequently Asked Questions</h2>
+      <dl>
+        <dt>How do I restore my Typegrain Pro purchase on a new device?</dt>
+        <dd>Open Typegrain → <strong>Library</strong> tab → tap the <strong>Settings</strong> gear icon → tap <strong>Restore Purchases</strong>.</dd>
+        <dt>How do I manage or cancel a subscription?</dt>
+        <dd>Open <strong>Library → Settings → Manage Subscription</strong>, or visit <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</dd>
+        <dt>Do my photos or videos get uploaded to any server?</dt>
+        <dd>No. Every frame is rendered 100% locally on your iPhone or iPad using Apple Metal and Vision.</dd>
+      </dl>
+    </div>
+
+    <div class="card" id="contact">
+      <h2>Contact Support</h2>
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+        <input type="hidden" name="from_name" value="Typegrain Support" />
+        <input type="hidden" name="app" value="Typegrain (iOS)" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <label for="email">Your Email (so we can reply)</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="General Help">General Help</option>
+          <option value="Billing &amp; Restore">Billing &amp; Restore</option>
+          <option value="Bug Report">Bug Report</option>
+          <option value="Feature Request">Feature Request</option>
+        </select>
+
+        <label for="subject-input">Subject</label>
+        <input id="subject-input" name="subject_summary" type="text" required placeholder="Brief summary" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Tell us what happened, your iPhone model, and iOS version if reporting a bug."></textarea>
+
+        <button id="submit-btn" type="submit">Send Message</button>
+        <div id="form-status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("support-form");
+    const statusEl = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusEl.textContent = "Sending…";
+
+      const data = new FormData(form);
+      const topic = data.get("topic") || "Support";
+      const summary = data.get("subject_summary") || "Inquiry";
+      data.set("subject", `[Typegrain] ${topic}: ${summary}`);
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: data,
+          headers: { "Accept": "application/json" }
+        });
+        const json = await res.json();
+        if (json.success) {
+          statusEl.textContent = "Message sent. We will reply shortly.";
+          form.reset();
+        } else {
+          statusEl.textContent = json.message || "Could not send message. Please try again.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Network error while sending. Please check your connection and try again.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Typegrain</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #fffefc;
+      --ink: #161618;
+      --muted: #5e5d5a;
+      --rule: rgba(0, 0, 0, 0.1);
+      --accent: #ce4624;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c0e;
+        --surface: #18181b;
+        --ink: #f4f4f0;
+        --muted: #a6a6ad;
+        --rule: rgba(255, 255, 255, 0.1);
+        --accent: #f0613b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 40px 24px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 20px; border-bottom: 1px solid var(--rule); margin-bottom: 36px;
+    }
+    .brand { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; text-decoration: none; color: var(--ink); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+    p, li { color: var(--ink); font-size: 0.96rem; }
+    a { color: var(--accent); }
+    .box { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html" style="margin-left:0;">TYPEGRAIN</a>
+      <div>
+        <a href="./index.html">Home</a>
+        <a href="./support.html#contact">Support</a>
+      </div>
+    </nav>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 22, 2026 · App: Typegrain (iOS &amp; iPadOS)</p>
+
+    <div class="box">
+      <strong>Short version:</strong> Your photos, videos, live camera footage, Vision cutouts, custom text ramps, and saved presets stay <strong>100% on your device</strong>. Typegrain does not require an account, does not upload your media to any server, and never tracks you across apps or websites.
+    </div>
+
+    <h2>1. On-Device Media &amp; Local Storage</h2>
+    <p>All photo conversion, video encoding, live camera rendering, and subject segmentation run locally on your device using Apple Metal, AVFoundation, and Vision. Your custom presets and export history are stored locally in Apple SwiftData and UserDefaults on your device.</p>
+
+    <h2>2. Permissions</h2>
+    <ul>
+      <li><strong>Camera:</strong> Used solely to render the real-time on-device ASCII camera viewfinder and capture photos or videos locally.</li>
+      <li><strong>Microphone:</strong> Used only when recording live ASCII camera videos with audio. Audio is never uploaded.</li>
+      <li><strong>Photos Library (Add Only):</strong> Used solely to save your finished ASCII posters, transparent cutouts, and videos to Photos when you tap Save or Export.</li>
+    </ul>
+
+    <h2>3. Purchases &amp; Paywall Analytics (Apple StoreKit &amp; Superwall)</h2>
+    <p>Subscriptions and one-time lifetime purchases are processed entirely by Apple through the App Store. Typegrain never sees or stores your payment card details.</p>
+    <p>We use <strong>Superwall</strong> to display upgrade offers and measure anonymous paywall conversion. Superwall processes non-linked purchase history events, product interaction events, a device vendor identifier (IDFV), and a non-personal starter aesthetic preference (<code>starter_look</code>). None of this data is linked to your identity or used for cross-app tracking (<code>NSPrivacyTracking = false</code>, no IDFA, no ads).</p>
+
+    <h2>4. Data Retention &amp; Resetting Local Data</h2>
+    <p>Because we do not operate a user database or upload your media, you retain full control on your device. You can erase all saved presets, export history, local preferences, and reset the anonymous Superwall session anytime inside the app:</p>
+    <p><strong>Library → Settings (gear icon) → Reset All Local Data</strong></p>
+    <p>Please note that resetting local data or deleting the app does <strong>not</strong> cancel an active Apple App Store subscription. You can manage or cancel subscriptions anytime at <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</p>
+
+    <h2>5. Terms of Use</h2>
+    <p>By downloading or using Typegrain, you agree to <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple's Standard End User License Agreement (EULA)</a>.</p>
+
+    <h2>6. Contact &amp; Support</h2>
+    <p>Questions about privacy or your data? Reach us anytime through our <a href="./support.html#contact">Support Contact Form</a>.</p>
+  </div>
+</body>
+</html>
