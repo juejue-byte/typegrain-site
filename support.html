@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support — Typegrain</title>
+  <title>Support — ASCII Art: Photo &amp; Video</title>
   <style>
     :root {
       --bg: #f7f6f2;
@@ -67,23 +67,23 @@
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./index.html" style="margin-left:0;">TYPEGRAIN</a>
+      <a class="brand" href="./index.html" style="margin-left:0;">ASCII ART</a>
       <div>
         <a href="./index.html">Home</a>
         <a href="./privacy.html">Privacy</a>
       </div>
     </nav>
 
-    <h1>Typegrain Support</h1>
-    <p class="lead">Need help with exports, video trimming, or restoring Typegrain Pro? Check the quick answers below or send us a message.</p>
+    <h1>ASCII Art Support</h1>
+    <p class="lead">Need help with exports, plain .txt files, video trimming, or restoring ASCII Art Pro? Check the quick answers below or send us a message.</p>
 
     <div class="card faq">
       <h2>Frequently Asked Questions</h2>
       <dl>
-        <dt>How do I restore my Typegrain Pro purchase on a new device?</dt>
-        <dd>Open Typegrain → <strong>Library</strong> tab → tap the <strong>Settings</strong> gear icon → tap <strong>Restore Purchases</strong>.</dd>
+        <dt>How do I restore my ASCII Art Pro purchase on a new device?</dt>
+        <dd>Open ASCII Art → tap <strong>More (•••)</strong> → <strong>Library &amp; Settings</strong> → tap the <strong>Settings</strong> gear icon → tap <strong>Restore Purchases</strong>.</dd>
         <dt>How do I manage or cancel a subscription?</dt>
-        <dd>Open <strong>Library → Settings → Manage Subscription</strong>, or visit <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</dd>
+        <dd>Open <strong>More (•••) → Library &amp; Settings → Settings → Manage Subscription</strong>, or visit <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</dd>
         <dt>Do my photos or videos get uploaded to any server?</dt>
         <dd>No. Every frame is rendered 100% locally on your iPhone or iPad using Apple Metal and Vision.</dd>
       </dl>
@@ -93,8 +93,8 @@
       <h2>Contact Support</h2>
       <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
-        <input type="hidden" name="from_name" value="Typegrain Support" />
-        <input type="hidden" name="app" value="Typegrain (iOS)" />
+        <input type="hidden" name="from_name" value="ASCII Art Support" />
+        <input type="hidden" name="app" value="ASCII Art: Photo &amp; Video (iOS)" />
         <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <label for="email">Your Email (so we can reply)</label>
@@ -133,7 +133,7 @@
       const data = new FormData(form);
       const topic = data.get("topic") || "Support";
       const summary = data.get("subject_summary") || "Inquiry";
-      data.set("subject", `[Typegrain] ${topic}: ${summary}`);
+      data.set("subject", `[ASCII Art] ${topic}: ${summary}`);
 
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
